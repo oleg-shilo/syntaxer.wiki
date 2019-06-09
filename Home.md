@@ -1,27 +1,64 @@
 # Syntaxer Protocol
 
-## Completion
-### Request
+## Overview
+### Request command 
+_Format:_ 
+```txt
+$"-client:{procId}\n-op:{operation}\n-script:{file}\n-pos:{location}\n-rich"
+```
+Where:
+* `-client`<br>_client process id_
+* `-op`<br>_requested syntax operation_: 
+  - `completion`
+  - `resolve`
+  - `references`
+  - `memberinfo`
+  - `signaturehelp`
+  - `format`
+  - `codemap`
+  - `codemap_vscode`
+  - `suggest_usings:{word}`
+  - `tooltip:{hint}`
+* `file`<br>_location of the script (source) file_
+* `pos`<br>_an optional argument with caret positio within the script (source) file_
+* `-rich`<br>_an optional flag that indicates that the client is capable of processing response with rich data serialization (e.g. Notepad++ deserializes response data to .NET types)_
+* `-doc`<br>_an optional flag that indicates if the completion data should include documentation (e.g. method documentation for for VSCode). This flag is only to be used with `-op:complete`_
+ 
+### Response data
+The response data format is always request specific
+
+## Use cases
+### Get completion
+#### Request
+_Format:_
+```C#
+// C# string
+$"-client:{procId}\n-op:completion\n-script:{file}\n-pos:{caret}\n-rich"
+```
+Where:
+`procId` - client process id. Can be an IDE like Notepad++, Sublime Text, VSCode.
+`file` - location of the source file with the code to generate completion suggestions for. 
+`caret` - caret position (within the code) at which the completion suggestions should be generated. 
+
 _Sample:_
 ```txt
 -client:25780
 -op:completion
--script:C:\Users\oleg.shilo\AppData\Local\Temp\Roslyn.Intellisense\sources\5beb71c9-5458-4320-bac7-47205edfde36.cs
+-script:C:\Users\user\AppData\Local\Temp\Roslyn.Intellisense\sources\5beb71c9-5458-4320-bac7-47205edfde36.cs
 -pos:626
 -rich
 ```
-### Response
+#### Response
 _Sample:_
 ```txt
 -client:25780
 -op:completion
--script:C:\Users\oleg.shilo\AppData\Local\Temp\Roslyn.Intellisense\sources\5beb71c9-5458-4320-bac7-47205edfde36.cs
+-script:C:\Users\user\AppData\Local\Temp\Roslyn.Intellisense\sources\5beb71c9-5458-4320-bac7-47205edfde36.cs
 -pos:626
 -rich
 ```
 
-
-## Resolve Symbol
+### Resolve Symbol
 
 ### Request
 _Sample:_
