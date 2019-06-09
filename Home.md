@@ -27,14 +27,15 @@ Where:
 ### Response data
 The response data format is always request specific. See use cases below.
 
+***
+
 ## Use cases
 ### Get completion
 A typical request for completion suggestions.
 #### Request
 _Format:_
-```C#
-// C# string
-$"-client:{procId}\n-op:completion\n-script:{file}\n-pos:{caret}\n-rich"
+```txt
+-client:<procId>\n-op:completion\n-script:<file>\n-pos:<caret>[\n<-rich>[\n<-doc>]
 ```
 Where:
 `procId` - client process id. 
@@ -52,8 +53,8 @@ _Sample:_
 #### Response
 
 _Format:_
-```C#
-<display>\t<type>|<completion>[<doc>]
+```txt
+<display>\t<type>|<completion>[|<doc>]
 ```
 * `display` - suggestion text
 * `type` - type of suggestion (e.g. 'method')
@@ -69,9 +70,13 @@ BufferWidth property|BufferWidth
 WindowTop   property|WindowTop
 WindowWidth property|WindowWidth
 Write(...)  method|Write
-WriteLine(...)  method|WriteLine```
+WriteLine(...)  method|WriteLine
+```
 
-_**<below content is still in progress>**_
+
+***
+
+**_below content is still in progress_**
 
 ### Resolve Symbol
 
@@ -137,7 +142,9 @@ References:
 -script:C:\Users\user\AppData\Local\Temp\Roslyn.Intellisense\sources\18357e2d-bcb4-4b33-964a-f84c11af0486.cs
 -pos:627
 -rich
+
 ---
+
 C:\Users\user\Documents\C# Scripts\New Script11\New Script11.cs(21,17): WriteLine(new CultureInfo("cs").DisplayName);
 C:\Users\user\Documents\C# Scripts\New Script11\New Script11.cs(22,17): WriteLine($"Hello from - {Process.GetCurrentProcess().Id}");
 C:\Users\user\Documents\C# Scripts\New Script11\New Script11.cs(23,17): WriteLine($"{System.Reflection.Assembly.GetEntryAssembly().Location}");
