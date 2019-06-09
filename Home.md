@@ -1,6 +1,35 @@
 # Syntaxer Protocol
 
 ## Overview
+
+### Server
+
+Starting syntax server (_syntaxer.exe_) is as simple as below: 
+```txt
+syntaxer.exe -listen -port:<port> -timeout:<timeout> -cscs_path:<cscsFile> 
+```
+Where:
+* `port` - port the server needs to listen to. Below is the list of already used ports:
+  - 18000 - Sublime Text 3
+  - 18001 - Notepad++
+  - 18002 - VSCode.CodeMap
+  - 18003 - VSCode.CS-Script
+* `timeout` - inactivity timeout in millisecond, after which the server process will terminate itself.
+* `cscs_path` - is a path to CS-Script engine executable. It is needed for discovering all script dependencies required by the majority of the Intellisense operations. This parameter is mandatory. Specify special value `./cscs.exe` if you prefer to use the default engine file included in the Syntaxer distributables.
+    
+### Client
+Syntaxer client can simply open the socked at the desired port and simply send request strings and receive string responses from the server.
+
+If the client is not capable of operating socket or for whatever reason it is not desired it can use special CLI client _syntaxer.cli.exe_ instead. This executable takes the request string as a set if CLI attributes, communicates with the server over the TCP connection and prints to the server response to the _standard output_. This way the Syntaxer client (e.g. IDE) instead of exercising the socket simply starts the _syntaxer.cli.exe_ and reads it output. Making it an ultimately portable option. 
+
+### Windows vs Linux   
+
+Both _syntaxer.exe_ and _syntaxer.cli.exe_ are .NET applications and if used on Linux you will need to run them against Mono:
+
+```txt
+mono syntaxer.exe -listen -port:18000 . . .
+```
+
 ### Request command 
 _Format:_ 
 ```txt
